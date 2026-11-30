@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <meta name="date" content="" />
+            <title>Week 15 - Inheritance, Other Programming Languages,
+Final Project time</title>
+      <link rel="stylesheet" href="../css/../css/cs1.css" />
+
+      <meta property="og:title" content="Week 15 - Inheritance, Other
+Programming Languages, Final Project time" />
+                  <meta property="og:type" content="article" />
+  </head>
+  <body>
+      <header> <nav>
+  <ul>
+    <li><a href="/cs1_fall2026">home</a></li>
+    <li><a href="/cs1_fall2026/about">about</a></li>
+    <li><a href="/cs1_fall2026/syllabus">syllabus</a></li>
+  </ul>
+</nav> </footer>
+      <h1>Week 15 - Inheritance, Other Programming Languages, Final
+Project time</h1>
+            <p><em>Date: 2026-11-30</em></p>
+            <ul>
+            <li>time to work on final project</li>
+            <li>inheritance</li>
+            <li>other programming languages
+            <ul>
+            <li>compiled vs interpreted languages</li>
+            </ul></li>
+            </ul>
+            <h2 id="inheritance">Inheritance</h2>
+            <p>A class can be defined using another class as a
+            foundation. In object-oriented programming terminology, one
+            class can inherit fields and methods from another. An object
+            that inherits from another is called a subclass, and the
+            object it inherits from is called a superclass. A subclass
+            extends the superclass.</p>
+            <p><code>extends</code> allows a new class to inherit the
+            methods and data fields (variables and constants) from an
+            existing class. In code, state the name of the new class,
+            followed by the keyword <code>extends</code> and the name of
+            the <em>base class</em>. The concept of inheritance is one
+            of the fundamental principles of object oriented
+            programming.</p>
+            <pre class="processing"><code>DrawDot dd1 = new DrawDot(50, 80);
+
+void setup() { 
+  size(200, 200);
+} 
+ 
+void draw() {
+  dd1.display();
+} 
+ 
+class Dot { 
+  int xpos, ypos;
+} 
+
+class DrawDot extends Dot {
+  DrawDot(int x, int y) {
+    xpos = x;
+    ypos = y;
+  }
+  void display() {
+    ellipse(xpos, ypos, 200, 200);
+  }
+}</code></pre>
+            <p><em>Note that in Java, and therefore also Processing, you
+            cannot extend a class more than once. Instead, see
+            <code>implements.</code></em></p>
+            <pre class="processing"><code>SpinSpots spots;
+SpinArm arm;
+
+void setup() {
+  size(640, 360);
+  arm = new SpinArm(width/2, height/2, 0.01);
+  spots = new SpinSpots(width/2, height/2, -0.02, 90.0);
+}
+
+void draw() {
+  background(204);
+  arm.update();
+  arm.display();
+  spots.update();
+  spots.display();
+}
+
+class Spin {
+  float x, y, speed;
+  float angle = 0.0;
+  Spin(float xpos, float ypos, float s) {
+    x = xpos;
+    y = ypos;
+    speed = s;
+  }
+  void update() {
+    angle += speed;
+  }
+}
+
+class SpinArm extends Spin {
+  SpinArm(float x, float y, float s) {
+    super(x, y, s);
+  }
+  void display() {
+    strokeWeight(1);
+    stroke(0);
+    pushMatrix();
+    translate(x, y);
+    angle += speed;
+    rotate(angle);
+    line(0, 0, 165, 0);
+    popMatrix();
+  }
+}
+
+class SpinSpots extends Spin {
+  float dim;
+  SpinSpots(float x, float y, float s, float d) {
+    super(x, y, s);
+    dim = d;
+  }
+  void display() {
+    noStroke();
+    pushMatrix();
+    translate(x, y);
+    angle += speed;
+    rotate(angle);
+    ellipse(-dim/2, 0, dim, dim);
+    ellipse(dim/2, 0, dim, dim);
+    popMatrix();
+  }
+}</code></pre>
+            <p><em>Inheritance examples and description from
+            Processing.org cc-by-nc-sa</em></p>
+            <h2 id="other-programming-languages">Other programming
+            languages</h2>
+            <h3 id="java">Java</h3>
+            <p>Technically, Processing is not a language but a “library”
+            in Java.</p>
+            <p>Vanilla Java looks like this:</p>
+            <div class="sourceCode" id="cb3"><pre
+            class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> Main <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">String</span> name <span class="op">=</span> <span class="st">&quot;Purchase&quot;</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>name<span class="op">);</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+            <p>Another example:</p>
+            <div class="sourceCode" id="cb4"><pre
+            class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> Main <span class="op">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Create a checkAge() method with an integer parameter called age</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">static</span> <span class="dt">void</span> <span class="fu">checkAge</span><span class="op">(</span><span class="dt">int</span> age<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// If age is less than 18, print &quot;access denied&quot;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>age <span class="op">&lt;</span> <span class="dv">18</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>      <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;Access denied - You are not old enough!&quot;</span><span class="op">);</span> </span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">// If age is greater than, or equal to, 18, print &quot;access granted&quot;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>      <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;Access granted - You are old enough!&quot;</span><span class="op">);</span> </span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> </span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span> </span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">checkAge</span><span class="op">(</span><span class="dv">20</span><span class="op">);</span> <span class="co">// Call the checkAge method and pass along an age of 20</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> </span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+            <p><em>from w3schools</em></p>
+            <h3 id="javascript">Javascript</h3>
+            <ul>
+            <li>Not related to Java! - Name picked to piggy-back on the
+            popularity of the Java language at the time</li>
+            <li>Initially created very quickly - to provide dynamic
+            scripted content for the web, by a court-ordered
+            deadline</li>
+            <li>Probably the most widely used programming language</li>
+            <li>Used to make dynamic scripted content for the web</li>
+            <li>Increasingly used outside of the web as well, since
+            node.js is a version of javascript that can run on computers
+            outside of the web browser, including on servers</li>
+            <li>It is increasingly common practice to create
+            applications with Javascript that run in a web browser as
+            well as in a desktop application (on phone “app”) that are
+            actually packaged web browsers with code written in
+            JavaScript</li>
+            <li>A bit of a kitchen sink language that has had so many
+            refinements and new functionality added over the years</li>
+            <li>Major changes (called ES6) about a decade ago changed
+            the way many write their JavaScript code.</li>
+            </ul>
+            <h3 id="python">Python</h3>
+            <p>Considered an interpreted language but technically it is
+            compiled into an intermediate form and then to machine code
+            that the computer understands when it is run.</p>
+            <p>A <em>kitchen sink</em> language in that it has a large
+            standard library.</p>
+            <p>Example program:</p>
+            <div class="sourceCode" id="cb5"><pre
+            class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>secret <span class="op">=</span> random.randint(<span class="dv">1</span>, <span class="dv">10</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>guess <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">&quot;Guess a number from 1 to 10: &quot;</span>))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> guess <span class="op">==</span> secret:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;You got it!&quot;</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Not quite—the number was </span><span class="sc">{</span>secret<span class="sc">}</span><span class="ss">.&quot;</span>)</span></code></pre></div>
+            <p>Under constant revision. Plus: a big split between
+            python2 and python3 versions.</p>
+            <h2
+            id="compiled-languages-vs-interpreted-languages">Compiled
+            languages vs interpreted languages</h2>
+            <p>A compiler takes your program and translates it to
+            another programming language, usually machine code your
+            computer can directly understand. When we press “play” in
+            Processing it compiles the whole program all at once,
+            immediately displaying any errors.</p>
+            <p>An interpreted program is translated “on the fly” when
+            the program is to be run. An example given would be seeing
+            your written plus sign “+” and this gets interpreted by the
+            machine’s “ADD” instruction on the backend.</p>
+            <blockquote>
+            <p>“You can do anything that you can do in an interpreted
+            language in a compiled language and vice-versa…Both however
+            have advantages and disadvantages for implementation and
+            use.”</p>
+            </blockquote>
+            <p>Compiled programs usually run faster in their native
+            machine code.</p>
+            <p>Interpreted languages are “convenient” to write
+            especially for dynamic languages, especially since you don’t
+            need to constantly run (and wait) for compilation but can
+            test your code “on the fly.”</p>
+            <p><em>Adapted from compiled vs interpreted programs adapted
+            from <a
+            href="https://stackoverflow.com/questions/3265357/compiled-vs-interpreted-languages">StackOverflow</a>
+            CC BY-SA</em></p>
+            <h2 id="studio-time">Studio time</h2>
+            <p>Work on final project.</p>
+      <footer> <hr>
+
+<p><em><a href="/cs1_fall2026">This site</a> is built using <a href="https://tildegit.org/exquisitecorp/panblog">panblog</a>. Site design by Lee Tusman (c) 2026.</em></p>
+
+<p><em>All course content, unless otherwise credited, is by Lee Tusman (c) 2026 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA</a>.</em></p> </footer>
+  </body>
+</html>
